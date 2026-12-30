@@ -158,6 +158,7 @@ export function createApp(db: Db, opts: Options) {
   const anyone = (method: string, path: string, run: Handler) => on(method, path, run, true);
 
   anyone('GET', '/healthz', () => { db.get('SELECT 1'); return { ok: true }; });
+  anyone('HEAD', '/healthz', () => { db.get('SELECT 1'); return new Response(null, { status: 200 }); });
 
   anyone('GET', '/api/me', (c) => {
     if (empty()) return { setup: true };

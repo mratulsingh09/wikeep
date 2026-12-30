@@ -142,7 +142,7 @@ function Title({ page, editing, change }: { page: Page; editing: boolean; change
 function Tags({ page, change }: { page: Page; change: (b: object) => Promise<unknown> }) {
   const [adding, setAdding] = useState(false);
   if (!page.tags.length && !page.canEdit) return null;
-  const add = async (v: string) => { const tag = v.trim().replace(/^#+/, ''); setAdding(false); if (tag && !page.tags.some((x) => x.toLowerCase() === tag.toLowerCase())) { await change({ tags: [...page.tags, t] }); bump(`page:${page.id}`); } };
+  const add = async (v: string) => { const tag = v.trim().replace(/^#+/, ''); setAdding(false); if (tag && !page.tags.some((x) => x.toLowerCase() === tag.toLowerCase())) { await change({ tags: [...page.tags, tag] }); bump(`page:${page.id}`); } };
   return (
     <div class="tags">
       {page.tags.map((tag) => <span class="tag" key={tag}>#{tag}{page.canEdit && <button type="button" aria-label={t('Remove tag {0}', tag)} onClick={async () => { await change({ tags: page.tags.filter((x) => x !== tag) }); bump(`page:${page.id}`); }}><Icon i={X} size={11} /></button>}</span>)}
